@@ -1,5 +1,6 @@
 ## Methods Flowchart
 
+![image](https://user-images.githubusercontent.com/36506640/228384080-755d37ee-cf11-4f18-8132-2eb267fc8ff6.png)
 
 ## Software Used: 
 <html>
