@@ -3,7 +3,10 @@
 ***
 ## Overview of the Project:
 **Goals:**
+
 The paper aimed to obtain a complete genome for a bacteria that can oxidize iron under a low pH and high metal concentrations (which plays a key role in biomining) and characterize adaptations (from control group: ferrous iron as substrate to bioleaching group: containing chalcopyrite) and strategies that are relevant to its lifestyle such as energy conservation, carbon fixation, pH homeostasis, heavy metal tolerance, oxidative stress response, chemotaxis and motility, quorum sensing, and biofilm formation.
+
+My goal is to replicate the results by using the same data while adjusting parameters and softwares to further analyze.
 
 **Type of Samples:**
 Table 3 from paper
