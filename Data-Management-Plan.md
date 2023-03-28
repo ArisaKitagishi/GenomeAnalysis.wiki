@@ -1,0 +1,1 @@
+# Here depicts how the data is managed
