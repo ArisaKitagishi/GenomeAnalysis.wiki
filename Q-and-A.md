@@ -1,0 +1,1 @@
+# Questions and Answers that may help enlighten the project analysis
