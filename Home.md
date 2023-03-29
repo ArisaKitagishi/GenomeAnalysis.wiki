@@ -46,3 +46,4 @@ _**From Paper:**_
 **Links to data repositories from paper:**
 
 > _https://doi.org/10.15490/fairdomhub.1.investigation.162.1_
+> BLAST: https://www.ncbi.nlm.nih.gov/genome/browse#!/prokaryotes/11584/
