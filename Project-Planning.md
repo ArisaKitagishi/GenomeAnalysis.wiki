@@ -3,9 +3,13 @@
 
 # Methods 
 
-## Methods Flowchart
+## Methods Flowchart (will update later to fix)
+
+General Flowchart:
 
 ![image](https://user-images.githubusercontent.com/36506640/228384080-755d37ee-cf11-4f18-8132-2eb267fc8ff6.png)
+
+Detailed Flowchart: 
 
 ***
 
