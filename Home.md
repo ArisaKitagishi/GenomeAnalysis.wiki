@@ -19,14 +19,6 @@ My goal is to replicate the paper by using the same data while adjusting paramet
 
 ### **Type of data:**
 
-**_From my own:_**
-
-**RNA raw sequencing data:**
-
-**Resulting Assembly:**
-
-**Raw reads for transcriptome sequencing:**
-
 _**From Paper:**_
 
 **DNA raw sequencing data:**
