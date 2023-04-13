@@ -19,21 +19,26 @@ My goal is to replicate the paper by using the same data while adjusting paramet
 
 ### **Type of data:**
 
-_**From Paper:**_
-
-**DNA raw sequencing data:**
+**DNA and RNA raw sequencing data:**
 > 
 
 > NBCI BioProject accession number: _PRJEB21703_
+
+> /proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/DNA_raw_data
+
+> >/proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/RNA_raw_data
 
 **Resulting Assembly:**
 
 > NBCI BioProject accession number: _GCA_900198525.1_
 
+ 
 **Raw reads for transcriptome sequencing:**
 > Obtained through Illumina, trimmed
 
 > NBCI BioProject accession number: _PRJEB21842_
+
+> /proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/RNA_trimmed_reads
 
 **Links to data repositories from paper:**
 
