@@ -26,7 +26,7 @@ My goal is to replicate the paper by using the same data while adjusting paramet
 
 > /proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/DNA_raw_data
 
-> >/proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/RNA_raw_data
+> /proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/RNA_raw_data
 
 **Resulting Assembly:**
 
