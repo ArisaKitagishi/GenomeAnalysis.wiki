@@ -23,7 +23,7 @@ DNA:
 DNA: 
 1. Used Canu for DNA Assembly
 2. Used Prokka for Annotation (make sure to delete the directories if rerunning because --outdir in prokka command will fail if the dir exists)
-3. Used Quast with DNA assembly, referenced provided fasta reference in shared folder
+3. Used Quast and Mummerplot with DNA assembly, referenced provided fasta reference in shared folder
 4. NGAx - with coreection, removes/filters errors NGx - without correction
 
 RNA:
