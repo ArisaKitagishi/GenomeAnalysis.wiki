@@ -45,5 +45,6 @@ RNA
 3. Finish Trimmomatic, FastQC for trimmed
 
 **Accomplished:**
-
+1. Used ssh to clone github 
+add ~/.ssh/config file and then cd to the folder and then git clone git@github.com:ArisaKitagishi/GenomeAnalysis.git
 
