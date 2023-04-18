@@ -51,6 +51,16 @@ add ~/.ssh/config file and then cd to the folder and then git clone git@github.c
 
 use command: find _../ -name '*bash*.sh' | cpio -pdm dna/_ to grab just bash files from all directories bboth dna and rna (somehow also updates rna folder despite specifying dna) from the github directory in uppmax
 
+Then, when updating github, use:
+
+git add dna 
+
+git add rna
+
+git commit -m "message" 
+
+git push 
+
 
 
 
