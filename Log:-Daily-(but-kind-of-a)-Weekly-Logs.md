@@ -46,5 +46,12 @@ RNA
 
 **Accomplished:**
 1. Used ssh to clone github 
+
 add ~/.ssh/config file and then cd to the folder and then git clone git@github.com:ArisaKitagishi/GenomeAnalysis.git
+
+use command: find _../ -name '*bash*.sh' | cpio -pdm dna/_ to grab just bash files from all directories bboth dna and rna (somehow also updates rna folder despite specifying dna) 
+
+
+
+
 
