@@ -45,7 +45,7 @@ RNA
 3. Finish Trimmomatic, FastQC for trimmed
 
 **Accomplished:**
-1. Used ssh to clone github, created bash for easy updating to GitHub (update.sh) 
+1. Used ssh to clone github, created bash for easy updating to GitHub (update.sh), submitted form for GitHub!
 
 add ~/.ssh/config file and then cd to the folder and then git clone git@github.com:ArisaKitagishi/GenomeAnalysis.git
 
