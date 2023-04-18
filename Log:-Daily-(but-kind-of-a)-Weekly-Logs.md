@@ -45,11 +45,11 @@ RNA
 3. Finish Trimmomatic, FastQC for trimmed
 
 **Accomplished:**
-1. Used ssh to clone github 
+1. Used ssh to clone github, created bash for easy updating to GitHub (update.sh) 
 
 add ~/.ssh/config file and then cd to the folder and then git clone git@github.com:ArisaKitagishi/GenomeAnalysis.git
 
-use command: find _../ -name '*bash*.sh' | cpio -pdm dna/_ to grab just bash files from all directories bboth dna and rna (somehow also updates rna folder despite specifying dna) from the github directory in uppmax
+use command: find _../ -name '\*bash\*.sh' | cpio -pdm dna/_ to grab just bash files from all directories bboth dna and rna (somehow also updates rna folder despite specifying dna) from the github directory in uppmax
 
 Then, when updating github, use:
 
@@ -61,7 +61,11 @@ git commit -m "message"
 
 git push 
 
+_Created bash file for this in update.sh_
 
+DNA 
 
+RNA
 
+3. Finished Trimmomatic and FastQC for trimmed
 
