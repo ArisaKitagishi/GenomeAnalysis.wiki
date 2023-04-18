@@ -34,7 +34,7 @@ RNA:
 
 ## **April 18 + 19:** 
 **Goal:**
-1. Link GitHub and fill up the form for GitHub
+1. Link GitHub, fill up the form for GitHub, and create bash file to update GitHub easier
 
 DNA
 
