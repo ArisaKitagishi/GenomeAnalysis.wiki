@@ -32,17 +32,13 @@ RNA:
 1. Used FastQC on raw data 
 ***
 
-## **April 18 + 19:** 
+## **April 18:** 
 **Goal:**
 1. Link GitHub, fill up the form for GitHub, and create bash file to update GitHub easier
 
-DNA
-
-2. Find BLAST strain, compare, and use ACT
-
 RNA 
 
-3. Finish Trimmomatic, FastQC for trimmed
+2. Finish Trimmomatic, FastQC for trimmed
 
 **Accomplished:**
 1. Used ssh to clone github, created bash for easy updating to GitHub (update.sh), submitted form for GitHub!
@@ -63,9 +59,33 @@ git push
 
 _Created bash file for this in update.sh_
 
-DNA 
-
 RNA
 
-3. Finished Trimmomatic and FastQC for trimmed
+2. Finished Trimmomatic and FastQC for trimmed
+
+***
+
+## **April 19:** 
+
+**Goal:**
+
+DNA
+
+1. Finish EggNOG mapper for assembly annotation
+
+2. Organize the questions for software and methods, start answering some. 
+
+**Accomplished:**
+
+***
+
+## **April 21:** 
+
+**Goal:**
+
+DNA
+
+1. Find BLAST strain, compare, and use ACT
+
+**Accomplished:**
 
