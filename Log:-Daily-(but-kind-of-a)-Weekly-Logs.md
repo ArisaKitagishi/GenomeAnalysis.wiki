@@ -59,6 +59,8 @@ git push
 
 _Created bash file for this in update.sh_
 
+use command rm -f ./.git/index.lock to be able to use git rm again if it has fatal error about index file
+
 RNA
 
 2. Finished Trimmomatic and FastQC for trimmed
