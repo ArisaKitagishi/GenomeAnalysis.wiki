@@ -9,16 +9,18 @@
 ## **April 13 + 14:** 
 **Goal:**
 1. Finish Project Plan 
-2. Organize raw data, preprocessing, and DNA Assembly 
-3. Finish FastQC, Trimmomatic, and Canu
-
-RNA:
-1. Apply FastQC and TRimmomatic to raw data provided in /proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/RNA_raw_data
 
 DNA:
-1. Use Canu for DNA Assembly using raw data provided in /proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/DNA_raw_data
+
+2. Use Canu for DNA Assembly using raw data provided in /proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/DNA_raw_data
+
+RNA:
+
+3. Apply FastQC and TRimmomatic to raw data provided in /proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/RNA_raw_data
 
 **Accomplished:**
+
+Finished Project Planning (GitHub Wiki)
 
 DNA: 
 1. Used Canu for DNA Assembly
@@ -29,4 +31,19 @@ DNA:
 RNA:
 1. Used FastQC on raw data 
 ***
+
+## **April 18 + 19:** 
+**Goal:**
+1. Link GitHub 
+
+DNA
+
+2. Find BLAST strain, compare, and use ACT
+
+RNA 
+
+3. Finish Trimmomatic, FastQC for trimmed
+
+**Accomplished:**
+
 
