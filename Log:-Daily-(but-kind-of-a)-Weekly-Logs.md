@@ -65,7 +65,7 @@ RNA
 
 ***
 
-## **April 19:** 
+## **April 19 + 21:** 
 
 **Goal:**
 
@@ -79,13 +79,26 @@ DNA
 
 ***
 
-## **April 21:** 
+## **April 24 + 25:** 
 
 **Goal:**
 
 DNA
 
-1. Find BLAST strain, compare, and use ACT
+1. Find BLAST strain, compare, and use ACT 
+
+2. Answer some more questions regarding software and methods
+
+3. Compare Analysis for RNA results and DNA results  
 
 **Accomplished:**
 
+## **April 26:** 
+
+**Goal:**
+
+1. Use Aligner (BWA), count reads (Htseq), and differential expression (Deseq)
+
+2. Answer some more questions regarding software and methods
+
+**Accomplished:**
