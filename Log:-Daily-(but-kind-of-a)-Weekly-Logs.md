@@ -67,6 +67,8 @@ DNA
 
 **Accomplished:**
 
+1. Ran EggNOG mapper
+
 ***
 
 ## **April 24 + 25:** 
