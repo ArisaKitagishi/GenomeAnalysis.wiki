@@ -67,7 +67,7 @@ DNA
 
 **Accomplished:**
 
-1. Ran EggNOG mapper
+1. Ran EggNOG mapper with diamond 
 
 ***
 
