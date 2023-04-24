@@ -55,19 +55,18 @@ RNA
 
 ***
 
-## **April 19 + 21:** 
+## **April 19:** 
 
 **Goal:**
 
 DNA
 
-1. Finish EggNOG mapper for assembly annotation
+Finish EggNOG mapper for assembly annotation
 
-2. Organize the questions for software and methods, start answering some. 
 
 **Accomplished:**
 
-1. Ran EggNOG mapper with diamond 
+Ran EggNOG mapper with diamond 
 
 ***
 
@@ -83,7 +82,21 @@ DNA
 
 3. Compare Analysis for RNA results and DNA results  
 
+4. Try other EggNOG methods 
+
+5. Check outputs for trimmed if quality are bad at the beginning or end
+
+6. map trimmed RNA reads using bwa and then do post-map analysis using samtools
+
 **Accomplished:**
+
+1. used bwa index to the reference fasta file in /proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/reference/OBMB01.fasta by copying this fasta to my directory mapping/reference
+
+2. Ran bwa with bwa aln and sampe (set up but need to fix trimmed inputs)
+
+3. rerunning trimmomatic with additional parameters LEADING:3 TRAILING:3 MINLEN:36 SLIDINGWINDOW:4:15
+
+4. trying hmmer version for functional annotation
 
 ## **April 26:** 
 
