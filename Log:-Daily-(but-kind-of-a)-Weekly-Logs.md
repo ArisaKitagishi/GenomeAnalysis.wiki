@@ -98,6 +98,11 @@ DNA
 
 4. trying hmmer version for functional annotation
 
+5. https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1048260
+
+6. https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJEB21703
+
+
 ## **April 26:** 
 
 **Goal:**
