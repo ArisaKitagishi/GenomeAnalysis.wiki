@@ -102,6 +102,7 @@ DNA
 
 6. https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJEB21703
 
+7. artemis can be improved using circlator
 
 ## **April 26:** 
 
