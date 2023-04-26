@@ -106,7 +106,7 @@ DNA
 
 8. Use firefox for the BLAST list
 
-9. ran BWA mem and samtools (save as bash 2)
+9. ran BWA mem and samtools
 
 ## **April 26:** 
 
@@ -118,3 +118,8 @@ DNA
 
 **Accomplished:**
 
+1. Trying to fix BWA mem and samtools 
+
+This might help: https://www.uppmax.uu.se/support/user-guides/how-to-use-the-nodes--own-disk/
+
+2. Set up HtSeq and Deseq (R studio)
