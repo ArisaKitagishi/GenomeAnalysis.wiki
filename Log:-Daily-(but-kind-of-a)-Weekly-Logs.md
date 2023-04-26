@@ -94,15 +94,19 @@ DNA
 
 2. Ran bwa with bwa aln and sampe (set up but need to fix trimmed inputs)
 
-3. rerunning trimmomatic with additional parameters LEADING:3 TRAILING:3 MINLEN:36 SLIDINGWINDOW:4:15
+3. ran trimmomatic with additional parameters LEADING:3 TRAILING:3 MINLEN:36 SLIDINGWINDOW:4:15
 
-4. trying hmmer version for functional annotation
+4. Ran eggnog and hmmer version for functional annotation (with dna assembly output, prokka.gff) 
 
 5. https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1048260
 
 6. https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJEB21703
 
-7. artemis can be improved using circlator
+7. ran ACT, saved pic, artemis can be improved using circlator
+
+8. Use firefox for the BLAST list
+
+9. ran BWA mem and samtools (save as bash 2)
 
 ## **April 26:** 
 
@@ -113,3 +117,4 @@ DNA
 2. Answer some more questions regarding software and methods
 
 **Accomplished:**
+
