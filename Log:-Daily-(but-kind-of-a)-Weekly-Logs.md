@@ -78,15 +78,13 @@ DNA
 
 1. Find BLAST strain, compare, and use ACT 
 
-2. Answer some more questions regarding software and methods
+2. Compare Analysis for RNA results and DNA results  
 
-3. Compare Analysis for RNA results and DNA results  
+3. Try other EggNOG methods 
 
-4. Try other EggNOG methods 
+4. Check outputs for trimmed if quality are bad at the beginning or end
 
-5. Check outputs for trimmed if quality are bad at the beginning or end
-
-6. map trimmed RNA reads using bwa and then do post-map analysis using samtools
+5. map trimmed RNA reads using bwa and then do post-map analysis using samtools
 
 **Accomplished:**
 
@@ -98,15 +96,15 @@ DNA
 
 4. Ran eggnog and hmmer version for functional annotation (with dna assembly output, prokka.gff) 
 
-5. https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1048260
+5. Check taxonomy in NCBI https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1048260
 
-6. https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJEB21703
+6. Paper source: https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJEB21703
 
 7. ran ACT, saved pic, artemis can be improved using circlator
 
 8. Use firefox for the BLAST list
 
-9. ran BWA mem and samtools
+9. ran BWA mem and samtools (failed(?) too dum to realize I needed samtools view to see bam file created by samtools sort) 
 
 ## **April 26:** 
 
@@ -114,12 +112,20 @@ DNA
 
 1. Use Aligner (BWA), count reads (Htseq), and differential expression (Deseq)
 
-2. Answer some more questions regarding software and methods
-
 **Accomplished:**
 
-1. Trying to fix BWA mem and samtools 
+1. Trying to fix BWA mem and samtools (very painful, but looks okay now)
 
 This might help: https://www.uppmax.uu.se/support/user-guides/how-to-use-the-nodes--own-disk/
 
-2. Set up HtSeq and Deseq (R studio)
+2. Set up HtSeq (that didnt work) and Deseq (R studio)
+
+## **April 28:** 
+
+**Goal:**
+
+1. Use count reads (Htseq) and differential expression (Deseq)
+
+2. Answer some more questions regarding software and methods, put some results maybe
+
+**Accomplished:**
