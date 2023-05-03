@@ -24,6 +24,8 @@ My goal is to replicate the paper by using the same data while adjusting paramet
 
 > NBCI BioProject accession number: _PRJEB21703_
 
+> https://www.ebi.ac.uk/ena/browser/view/PRJEB21842
+
 > /proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/DNA_raw_data
 
 > /proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/RNA_raw_data
