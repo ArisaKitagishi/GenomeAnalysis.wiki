@@ -231,10 +231,22 @@ against a particular sequence?
 
 # 5. Reads preprocessing: trimming + quality check (before and after)
 
+It is crucial to remove low-quality base-calls and present adapters from the reads when working with short-reads. Thus, we use FastQC for quality check to compare how trimming effectively improved the quality of short reads and use trimmomatic on the Illumina short reads raw RNA data we have. 
+
+Using FastQC:
+
+`fastqc --outdir $file_path $y`
+where --outdir is the path for your outputs and input is your raw RNA short reads. I recommend using for loop and storing each results in different folders for better access. 
+
+Using Trimmomatic: 
+
+`trimmomatic PE -phred33 $rna_rawdata_forward $rna_rawdata_reverse "${file}_paired_1.fastq.gz" "${file}_unpaired_1.fastq.gz" "${file}_paired_2.fastq.gz" "${file}_unpaired_2.fastq.gz" ILLUMINACLIP:$TRIMMOMATIC_ROOT/adapters/TruSeq3-PE.fa:2:30:10:2:True LEADING:3 TRAILING:3 MINLEN:36 SLIDINGWINDOW:4:15`
+
+The option PE is for paired-end, LEADING: Cut bases off the start of a read, if below a threshold quality, TRAILING: Cut bases off the end of a read, if below a threshold quality, MINLEN: Drop the read if it is below a specified length, SLIDINGWINDOW: Performs a sliding window trimming approach. It starts scanning at the 5‟ end and clips the read once the average quality within the window falls below a threshold.
+
 ## Before Trimming: Forward strand
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/4f62c398-3d94-4613-ab63-0b900c82f401)
-
 
 ## Before Trimming: Reverse strand
 
@@ -248,7 +260,9 @@ against a particular sequence?
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/6f5b885d-fd91-45f4-a56b-7e75df200cfe)
 
-To think about:
+There is a substantial improvement especially in forward strands after trimming as seen from the FastQC outputs above. 
+
+## Reads quality control - To think about:
 - What is the structure of a FASTQ file?
 - How is the quality of the data stored in the FASTQ files? How are paired reads
 identified?
@@ -256,7 +270,7 @@ identified?
 - What can generate the issues you observe in your data? Can these cause any
 problems during subsequent analyses?
 
-To think about:
+## Reads preprocessing - To think about:
 - How many reads have been discarded after trimming?
 - How can this affect your future analyses and results?
 - How is the quality of your data after trimming?
