@@ -332,7 +332,7 @@ Discussion will be in conclusion where there will be comparison between the obta
 
 ### plotPCA
 
-Using plotPCA, it is clear that there is a cluster that separated the two conditions: bioleaching and continuous. 
+Using plotPCA, it is clear that there is a cluster that separates the two conditions: bioleaching and continuous. 
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/9f40afe6-29b2-4253-9702-7832ba92f4c4)
 
