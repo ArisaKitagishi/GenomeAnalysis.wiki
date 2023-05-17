@@ -148,5 +148,7 @@ selective pressure by the presence of heavy metals
 
 
 Conclusion:
+
+At the end, both the paper and my results showed higher expression in metal resistance and motility related genes in bioleaching samples than continuous samples. 
 I think overall I was able to replicate good results and have analyzed the samples well. It was surprising to see the motility having the biggest differential expression among the other adaptations both from the paper and from my results, but it is nice to see that I was able to come up with a result somewhat agreeable to the paper. Things I could have possibly done better are maybe trying the hmm in Prokka instead, although it looked like it was flawed from the debugging comments online. It would be also nice to have more understanding of biological functions so that I am better able to connect the dots in differential expression but I believe that is beyond the scope of this course. 
 
