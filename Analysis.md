@@ -166,14 +166,39 @@ The options mean the same from the HMM version, but since we changed the -m opti
 To think about:
 - What types of features are detected by the software? Which ones are more reliable
 a priori?
+
+> Prokka checks for features of prokaryotic genomes such as CDS, tmRNA, and tRNA while EggNOGmapper can detect features of  CDS, proteins, genome, or metagenome. Prokka is more reliable because it is made for prokaryotic genome and that is what we have. 
+
 - How many features of each kind are detected in your contigs? Do you detect the
 same number of features as the authors? How do they differ?
+
+> In my Prokka annotation, I got 1357 CDS, 1 tmRNA, and 21 tRNA while in the paper, there were 1846 CDS, 6 rRNA, 48 tRNA, and 1 tmRNA. 
+
+1. Table from R using my Prokka annotation file to check the type distributions
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/74543e6e-cbc2-427f-aceb-b595f186bf9f)
+
+2. Table from paper in regards to the number of CDS and RNA
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/9ab6ee80-535f-4dcd-bca9-c6cc0c00d8a6)
+
 - Why is it more difficult to do the functional annotation in eukaryotic genomes?
+
+> Because eukaryotes have a lot of non-coding genes unlike prokaryotes which makes the analysis and annotation much harder as there is need to also identify and annotate so much of non-coding genes. 
+
 - How many genes are annotated as ‘hypothetical protein’? Why is that so? How
 would you tackle that problem?
+
+> In the Prokka annotation, there are 1348 hypothetical proteins. This can be due to lack of functional annotation in the databases used and it could not find a gene that is similar enough to annotate the functions. This problem can be alleviated by using a fasta file of trusted proteins to annotate from which has clear homology. 
+
 - How can you evaluate the quality of the obtained functional annotation?
+
+> One way to check is to see the amount of hypothetical proteins. By using the improved method mentioned in the Prokka section, the hypothetical proteins reduced to 876.   
+
 - How comparable are the results obtained from two different structural annotation
 softwares?
+
+> A lot more significant functions (p-value > 0.05) were found using Prokka compared to EggNOGmapper. In general, Eggnogmapper (HMM and DIAMOND) found more annotations, but after filtering which were significant with top 
 
 # 4. Synteny comparison with a closely related genome
 
