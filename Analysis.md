@@ -1,23 +1,66 @@
+This page includes Analysis, discussion, and Q&A from the manual. 
 The manual questions are labeled as "To think about: "
 
 ***
 
 # 1. Genome assembly of PacBio reads using Canu 
 
+Since we are looking at _de novo_ genome with long reads from PacBio DNA raw data, Canu is suited to use for Genome assembly in this study. Canu is a _de novo_ whole-genome shotgun (WGS) assembler designed for long-read sequencing technologies and can be implemented using the code as shown below: 
 
+`canu -p canu_L_Ferri_combined -d $SCRDIR genomeSize=2.4m useGrid=false -pacbio $dna_rawdata`
+
+where -p indicates the prefix for the output files, -d is for the directory of the outputs, genomeSize is the best estimate of genome size so that the Canu can efficiently run, (in our case, the paper provided a table containing the size of genome which is shown below so we can best approximate the size using the average in table), -pacbio is where the raw data for the dna file should be (this can change to -nanopore, -pacbio-hifi depending on which technology was used to obtain this raw data), and useGrid=false is recommended for our data to prevent the software from stopping the assembly due to a detection of low quality reads of the PacBio (recommended for Canu v2.0 or later). 
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/f0776f92-6c62-4bf6-a2b7-5cad6a4165c5)
+
+Canu also does reads quality control and reads preprocessing or trimming in the process.  
 
 To think about:
 - What information can you get from the plots and reports given by the assembler (if you get any)?
+
+> There are histograms that shows some kind of distinct vs total reads and plots that were created during reads preprocessing such as inputNoTrimReads, outputDeletedReads, etc. This helps in keeping track of the process of Canu. They are also saved in the images/ folder of GitHub. The information about trimming, correction, and unitigging can be found in the report produced by Canu. The report also contains some histograms of raw reads. 
+
 - What intermediate steps generate informative output about the assembly?
+
+> Trimming and unitigging steps generate informative outputs about the assembly as it is crucial to have good preprocessed reads and unitigging shows how overlapping reads were merged and how the ambiguities may be resolved through consensus. Thus, Canu outputs many plots in regards to trimming and report contains a lot of information about unitigging. 
+
 - How many contigs do you expect? How many do you obtain?
+
+> Two contigs were expected because the "Results and discussion" section in the paper mentions that the author found two polished contigs where contig 1 is around 2.57 mbp and contig 2 was 41kbp. Using Canu, I obtained two contigs where contig 1 has length of around 2.57mbp and contig 2 with length of around 2.6kbp. The contig 2 I obtained is much less than expected, but the contig 1 achieved very close size as expected size from the paper. The difference of size in the contig 2 from expectation is due to the unassembled sequences which contained around 37kbp. 
+
 - What is the difference between a ‘contig’ and a ‘unitig’?
+
+> Unitig is a unique contiguous sequence that has no conflicting overlaps while contig is a contiguous sequence that are made of unitigs. Contigs exaplanation extends better in the next question with provided figure. 
+
 - What is the difference between a ‘contig’ and a ‘scaffold’?
+
+> Contig consists of overlapped regions found in reads while scaffold consists of contigs and gaps that are created by inconsistent overlaps. I would like to borrow a figure mentioned in the lecture slides by Lisa which I thought explains the contigs and scaffolds really well visually. 
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/50fefc9c-84c9-4f6d-9a50-1ba4ee0d2e98)
+
 - What are the k-mers? What k-mer(s) should you use? What are the problems and
 benefits of choosing a small kmer? And a big k-mer?
 
+> K-mer is a substring of length k of a sequence. In our study, it is probably preferable to use fairly big k-mer as we have long reads. On a side note, Canu weighs k-mers based on repetitiveness and 22-mers were used in untigging according to the report created by Canu. Shorter k-mer length means increase in computation time and overlaps are shorter and need to be compensated by higher coverage than a larger k-mer. However, larger k-mer produces less complex graph but sequence errors could mean no similar k-mers. 
+
 # 2. Assembly quality assessment
 
+It is a good idea to assess the quality of our assembly as it will most likely not be optimal. In order to do so, we will perform QUAST and MUMmerplot. This will help us understand the data better and rely on the assembly safer. 
+
 ## QUAST 
+
+To run QUAST to evaluate the genome assembly, use the code: 
+
+`quast.py -o $SCRDIR -r $reference_path $dna_assembly`
+
+-r takes the path to the reference fasta file and -o takes the path to output
+
+where reference fasta file was provided to us via /proj/genomeanalysis2023/Genome_Analysis/2_Christel_2017/reference/OBMB01.fasta
+
+The quast.py will output report.pdf which can be easily interpreted. 
+Couple plots obtained through such file are below: 
+
+1. 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/b11e19eb-cb8c-4ef9-baf5-94f63f326b79)
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/425db5fe-35f4-4c07-991f-852e96cf1de1)
