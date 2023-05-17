@@ -18,6 +18,8 @@ Adaptations mentioned are:
 8. Quorum sensing and c-di-GMP
 9. Biofilm formation
 
+Bolded adaptations are the ones expressed by bioleaching samples more than continuous samples from Prokka Annotations. 
+
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/9cd425c7-c853-4284-8d1d-db5cb77964b9)
 
 ***
