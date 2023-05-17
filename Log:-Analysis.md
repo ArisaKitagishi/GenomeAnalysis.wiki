@@ -1,1 +1,0 @@
-Section for each analysis I run (quality, control, assembly, RNA mapping, etc) with explanations on methods I am using, results obtained, and a short discussion about them etc. 
