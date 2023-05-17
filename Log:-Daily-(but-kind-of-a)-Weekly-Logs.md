@@ -120,7 +120,7 @@ This might help: https://www.uppmax.uu.se/support/user-guides/how-to-use-the-nod
 
 2. Set up HtSeq (that didnt work) and Deseq (R studio)
 
-## **April 28:** 
+## **April 28 to May 17:** 
 
 **Goal:**
 
@@ -128,4 +128,12 @@ This might help: https://www.uppmax.uu.se/support/user-guides/how-to-use-the-nod
 
 2. Answer some more questions regarding software and methods, put some results maybe
 
+3. Finish Presenation 
+
+4. Finish Wiki
+
 **Accomplished:**
+
+1. Fixed Htseq and Deseq
+
+2. Incorporated EggNOGmapper to deseq
