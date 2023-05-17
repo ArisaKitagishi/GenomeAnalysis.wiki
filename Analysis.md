@@ -1,7 +1,9 @@
-# Basic Analyses:
-1. Genome assembly of PacBio reads using Canu 
+The manual questions are labeled as "To think about: "
 
-Manual Questions:
+***
+
+# 1. Genome assembly of PacBio reads using Canu 
+To think about:
 - What information can you get from the plots and reports given by the assembler (if you get any)?
 - What intermediate steps generate informative output about the assembly?
 - How many contigs do you expect? How many do you obtain?
@@ -10,7 +12,16 @@ Manual Questions:
 - What are the k-mers? What k-mer(s) should you use? What are the problems and
 benefits of choosing a small kmer? And a big k-mer?
 
-2. Assembly quality assessment
+# 2. Assembly quality assessment
+
+## QUAST 
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/b11e19eb-cb8c-4ef9-baf5-94f63f326b79)
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/425db5fe-35f4-4c07-991f-852e96cf1de1)
+
+## MUMmerplot
+![mummerplot_output](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/a69a3cb9-005b-4b88-a4e8-f9d149f08202)
+
 To think about:
 - What do measures like N50, N90, etc. mean? How can they help you evaluate the
 quality of your assembly? Which measure is the best to summarize the quality of
@@ -23,7 +34,26 @@ map back to the reference genomes.
 - Is this expected?
 - Does that mean your assembly is bad? Why?
 
-3. Structural and functional annotation
+# 3. Structural and functional annotation
+
+## Prokka
+
+
+## EggNOGmapper
+There are two algorithms that can be used for EggNOGmapper which are HMM and DIAMOND
+
+### HMM
+To use HMM which has better sensitivity, use the code below:
+
+`emapper.py -m hmmer -d Nitrospirae -i $dna_prokka -o emapper_prokka_gff_Nitrospirae --output_dir $SCRDIR --itype genome --genepred 'prodigal'`
+
+which chooses database for Nitrospirae which is the genus that Leptospirillum ferriphilum is in. 
+
+### DIAMOND
+To use DIAMOND for fast and query for larger dataset, use the code below:
+
+`emapper.py -m diamond --itype genome --genepred 'prodigal' -i $dna_prokka -o emapper_prokka_gff --output_dir $SCRDIR`
+
 To think about:
 - What types of features are detected by the software? Which ones are more reliable
 a priori?
@@ -36,10 +66,33 @@ would you tackle that problem?
 - How comparable are the results obtained from two different structural annotation
 softwares?
 
-4. Synteny comparison with a closely related genome
- 
+# 4. Synteny comparison with a closely related genome
 
-5. Reads preprocessing: trimming + quality check (before and after)
+## Synteny with ML-04:
+
+![act_2](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/590f6b68-6902-4c0c-9995-ba25e46370b6)
+
+It seems that the main contigs are kept in order, but the order of contig is switched. This may be due to inversion mutation. 
+
+# 5. Reads preprocessing: trimming + quality check (before and after)
+
+## Before Trimming: Forward strand
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/4f62c398-3d94-4613-ab63-0b900c82f401)
+
+
+## Before Trimming: Reverse strand
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/b971d2bb-f401-4b92-a764-6c843ce7cc89)
+
+## After Trimming: Forward strand
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/589fd4a5-8098-4025-bc61-64625dee9e16)
+
+## After Trimming: Reverse Strand
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/6f5b885d-fd91-45f4-a56b-7e75df200cfe)
+
 To think about:
 - What is the structure of a FASTQ file?
 - How is the quality of the data stored in the FASTQ files? How are paired reads
@@ -54,7 +107,42 @@ To think about:
 - How is the quality of your data after trimming?
 - What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
-6. Mapping and counting RNA0seq reads, and analyzing differential expression
+# 6. Mapping and counting RNA seq reads, and analyzing differential expression
+
+## Mapping
+
+## counting RNA seq reads
+
+## analyzing differential expression
+
+### plotMA
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/8f96fdd6-f344-47e2-921e-250a1f861bde)
+
+### HeatMap
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/dbd4e207-8604-4085-800b-74963793a4ba)
+
+### HeatMap Functions
+
+**Using Prokka annotations**
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/0505f236-63e0-452e-8777-b978ce9eb764)
+
+**Using EggNOGmapper DIAMOND**
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/9403764e-8ba2-4f25-8e7d-72285c9f3e3d)
+
+**Using EggNOGmapper HMM**
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/4d47ac4a-bc55-4c7b-85b0-8d78e87fbc1c)
+
+
+
+### plotPCA
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/9f40afe6-29b2-4253-9702-7832ba92f4c4)
+
 To think about:
 - What percentage of your reads map back to your contigs? Why do you think that
 is?
