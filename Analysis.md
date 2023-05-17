@@ -296,14 +296,23 @@ Counting reads after mapping to a reference can hellp in identifying different g
 After mapping and counting reads, we can compare the gene expression between samples and map against each gene. This can be done by using DESeq2 which is deseq2.R in codes folder of GitHub repo. Below are some outputs from it. 
 
 ### plotMA
+In this plot, the blue dots are the significant log fold change values that has p-value > 0.05. It shows the log2 fold changes attributable to a given variable over the mean of normalized counts for all the samples in the DESeqDataSet according to the tutorial link: http://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html
+
+The values that are below the 0 axis are downregulated while ones above are upregulated. 
+In my case, there were 363 that were downregulated and 368 that were upregulated disregarding the p-values on each.
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/8f96fdd6-f344-47e2-921e-250a1f861bde)
 
 ### HeatMap
 
+Then, heatmap was created using the significant changes and finding the gene names and functions using the annotations obtained from earlier part of this project (prokka and eggNOGmapper). Heatmap shows how the two conditions affect the expression of certain genes or how upregulated and downregulated they are compared to the other condition. I decided to pick top 10 positive log2FoldChange values that has significant p-values and top 10 negative log2FoldChange values that has significant p-values.
+
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/dbd4e207-8604-4085-800b-74963793a4ba)
 
 ### HeatMap Functions
+
+Here are the lists of functions annotated and found within the top 20 chosen genes. 
+Discussion will be in conclusion where there will be comparison between the obtained annotations and results from the paper. 
 
 **Using Prokka annotations**
 
@@ -322,6 +331,8 @@ After mapping and counting reads, we can compare the gene expression between sam
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/4d47ac4a-bc55-4c7b-85b0-8d78e87fbc1c)
 
 ### plotPCA
+
+Using plotPCA, it is clear that there is a cluster that separated the two conditions: bioleaching and continuous. 
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/9f40afe6-29b2-4253-9702-7832ba92f4c4)
 
