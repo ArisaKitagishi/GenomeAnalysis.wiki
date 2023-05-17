@@ -45,7 +45,7 @@ RNA
 
 add ~/.ssh/config file and then cd to the folder and then git clone git@github.com:ArisaKitagishi/GenomeAnalysis.git
 
-use command: find _../ -name '\*bash\*.sh' | cpio -pdm dna/_ to grab just bash files from all directories bboth dna and rna (somehow also updates rna folder despite specifying dna) from the github directory in uppmax
+use command: find _../ -name '\*bash\*.sh' | cpio -pdm dna/_ to grab just bash files from all directories bboth dna and rna (somehow also updates rna folder despite specifying dna) from the github directory in uppmax (did not rlly work well but leaving the command line for future reference)
 
 use command rm -f ./.git/index.lock to be able to use git rm again if it has fatal error about index file
 
