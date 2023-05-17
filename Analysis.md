@@ -129,6 +129,10 @@ To think about:
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/0505f236-63e0-452e-8777-b978ce9eb764)
 
+**Using _IMPROVED_ Prokka annotations**
+
+![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/fc62f1a5-60a9-4be4-837d-ee6f6ab451ca)
+
 **Using EggNOGmapper DIAMOND**
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/9403764e-8ba2-4f25-8e7d-72285c9f3e3d)
@@ -136,7 +140,6 @@ To think about:
 **Using EggNOGmapper HMM**
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/4d47ac4a-bc55-4c7b-85b0-8d78e87fbc1c)
-
 
 
 ### plotPCA
