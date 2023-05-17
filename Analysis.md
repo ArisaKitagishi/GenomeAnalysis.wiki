@@ -118,23 +118,50 @@ caused the differences?
 
 # 3. Structural and functional annotation
 
-## Prokka
+After having the genome assembled, we can now obtain annotations for the genetic elements and find the biological information within those elements. In order to do so, we will use Prokka and EggNOGmapper. 
 
+## Prokka
+Prokka is a pipeline that combines various tools for annotation of prokaryotic genomes. 
+It is perfect since our study is on bacteria which is a prokaryote! It uses both structural and functional annotation by utilizing the predictions and identifications of genetic elements encoded in the genome. 
+
+To use Prokka, you can use the code below: 
+
+`prokka --outdir $SCRDIR --prefix prokka_combined $dna_assembly`
+
+--outdir is the path for your outputs, --prefix is the prefix of the output files you desire, and give the genome assembly .contigs.fasta file to the command as input
+
+To further improve this, additional fasta file can be added. by using the option --protein, you can add a fasta file of trusted proteins to annotate from. By doing so, you will get less hypothetical proteins and more annotations for your genome assembly. 
+It is possible to use NCBI to obtain protein fasta file of ML-04 and use it for the --protein option for better annotation.
+
+In order to do so, use the code:
+
+`prokka --outdir $SCRDIR --prefix prokka_combined_improved $dna_assembly --protein "$HOME/genomeAnalysis/dna/annotation/ml04_protein.faa"`
+
+Please note that prokka will not take zipped files and gunzip must be used prior in order to use the file 
+
+prokka manual: https://github.com/tseemann/prokka#invoking-prokka
 
 ## EggNOGmapper
-There are two algorithms that can be used for EggNOGmapper which are HMM and DIAMOND
+EggNOGmapper is a tool for fast functional annotation of already predicted sequences for both genes and proteins using precomputed eggNOG-based orthology entries. It has an online web server, but I decided to use the command line version. 
+There are two algorithms that can be used for EggNOGmapper which are HMM and DIAMOND.
 
-### HMM
-To use HMM which has better sensitivity, use the code below:
+EggNOGmapper manual: https://github.com/eggnogdb/eggnog-mapper/wiki/
+
+### HMM 
+_Accelerated Profile HMM Searches. Eddy SR. 2011. PLoS Comput. Biol. 7:e1002195._
+HMM has better sensitivity than DIAMOND as it needs to have specified database for the annotation, use the code below:
 
 `emapper.py -m hmmer -d Nitrospirae -i $dna_prokka -o emapper_prokka_gff_Nitrospirae --output_dir $SCRDIR --itype genome --genepred 'prodigal'`
 
-which chooses database for Nitrospirae which is the genus that Leptospirillum ferriphilum is in. 
+-d option is to indicate which database to use, in order to find which databases are available, look in $EGGNOG_DATA_ROOT/hmmer after `module load hmmer`. Here, database if chosen for Nitrospirae which is the genus that Leptospirillum ferriphilum is in. -m option is used to indicate which algorithm to use. There are diamond, mmseqs, hmmer, no_search, cache, and novel_fams algorithms to choose from. Since we would like to use hmmer, just type -m hmmer. -i is the input gff file you obtained in prokka. -o is the prefix or the name of the output you desire, and --output_dir takes the path for your outputs to be directed to, and --itype indicates the type of data in the input file (-i file). This can be CDS, proteins, genome, or metagenome. --genepred 'prodigal' is used to use Prodigal for predictions. 
 
 ### DIAMOND
-To use DIAMOND for fast and query for larger dataset, use the code below:
+_Sensitive protein alignments at tree-of-life scale using DIAMOND. Buchfink B, Reuter K, Drost HG. 2021. Nature Methods 18, 366–368 (2021). https://doi.org/10.1038/s41592-021-01101-x_
+DIAMOND is for fast and query for larger dataset, use the code below:
 
 `emapper.py -m diamond --itype genome --genepred 'prodigal' -i $dna_prokka -o emapper_prokka_gff --output_dir $SCRDIR`
+
+The options mean the same from the HMM version, but since we changed the -m option to diamond, we do not need to give a specific database. -m diamond will search seed orthologs using DIAMOND. 
 
 To think about:
 - What types of features are detected by the software? Which ones are more reliable
@@ -258,21 +285,3 @@ DESeq do it?
 - In the metagenomics project, the data doesn’t offer enough statistical power for a
 differential expression analysis. Why not? What can you still tell from the data?
 
-Post-mapping Analysis: 
-
-To think about:
-- What is the structure of a SAM file, and how does it relate to a BAM file?
-- What is the structure of vcf and bcf files?
-- How many SNPs and INDELs do you get?
-- How is the quality of those variants?
-- What is the difference between the variant quality, the mapping quality and the
-fastq quality?
-- How are these variants distributed along the genome?
-
-# Extra Analyses: 
-1. Assembly refinement and comparison with other software 
-2. Annotation refinement (verification and improvement)
-3. Analysis of metabolic and other functional capabilities 
-4. Comparative genomics: comparison of genes in common with 1 or more species 
-5. Identification of other sequences within the genome (promoters, repeats, mobile elements, etc.)
-6. Deeper Analysis of the differential expression results: e.g. thorough evaluation of the systems and genes that are differentially expressed, comparison with the results in the published paper
