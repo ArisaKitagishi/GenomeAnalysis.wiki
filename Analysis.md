@@ -305,7 +305,7 @@ In my case, there were 363 that were downregulated and 368 that were upregulated
 
 ### HeatMap
 
-Then, heatmap was created using the significant changes and finding the gene names and functions using the annotations obtained from earlier part of this project (prokka and eggNOGmapper). Heatmap shows how the two conditions affect the expression of certain genes or how upregulated and downregulated they are compared to the other condition. I decided to pick top 10 positive log2FoldChange values that has significant p-values and top 10 negative log2FoldChange values that has significant p-values.
+Then, heatmap was created using the significant changes and finding the gene names and functions using the annotations obtained from earlier part of this project (prokka and eggNOGmapper). Heatmap shows how the two conditions affect the expression of certain genes or how upregulated and downregulated they are compared to the other condition. I decided to pick top 10 positive log2FoldChange values that has significant p-values and top 10 negative log2FoldChange values that has significant p-values. I decided to use varianceStabilizingTransformation (VST) because it worked well. 
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/dbd4e207-8604-4085-800b-74963793a4ba)
 
