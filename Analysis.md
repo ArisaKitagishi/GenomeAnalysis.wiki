@@ -17,7 +17,7 @@ Canu also does reads quality control and reads preprocessing or trimming in the 
  
 Canu manual link: https://canu.readthedocs.io/en/latest/quick-start.html
 
-To think about:
+## Canu - To think about:
 - What information can you get from the plots and reports given by the assembler (if you get any)?
 
 > There are histograms that shows some kind of distinct vs total reads and plots that were created during reads preprocessing such as inputNoTrimReads, outputDeletedReads, etc. This helps in keeping track of the process of Canu. They are also saved in the images/ folder of GitHub. The information about trimming, correction, and unitigging can be found in the report produced by Canu. The report also contains some histograms of raw reads. 
@@ -100,7 +100,7 @@ Below is the output of MUMmerplot:
 
 ![mummerplot_output](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/a69a3cb9-005b-4b88-a4e8-f9d149f08202)
 
-To think about:
+## Assembly evaluation - To think about:
 - What do measures like N50, N90, etc. mean? How can they help you evaluate the
 quality of your assembly? Which measure is the best to summarize the quality of
 the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
@@ -163,7 +163,7 @@ DIAMOND is for fast and query for larger dataset, use the code below:
 
 The options mean the same from the HMM version, but since we changed the -m option to diamond, we do not need to give a specific database. -m diamond will search seed orthologs using DIAMOND. 
 
-To think about:
+## Annotation - To think about:
 - What types of features are detected by the software? Which ones are more reliable
 a priori?
 
@@ -202,11 +202,32 @@ softwares?
 
 # 4. Synteny comparison with a closely related genome
 
+Sequence homology can help us compare two organisms to see how similar they are at protein or gene level. I chose ML-04 to compare as this was one of the mentioned organism in the paper and appear in the BLAST dendrogram that is mentioned in the paper's BioProject page.
+To visualize the synteny between ML-04 and my genome assembly, we need to obtain the complete genome fasta of ML-04 from NCBI first. Please note that Firefox might be needed to perform this action.
+Then, we can use blastn (basic local alignment search tool for nucleotides) to align them using the code below:
+
+`blastn -query $dna_assembly -subject $blast_strain -outfmt 6 -out blastn.txt`
+
+where -query is your assembled dna, -subject is the subject genome you found in NCBI or BLAST, -out is the name of your output you desire, and -outfmt 6 formats your output as such: https://www.metagenomics.wiki/tools/blast/blastn-output-format-6
+
+Then module load artemis and run ACT on a software such as MobaXterm that allows interactive windows and input the same query, subject, and then the blastn output file. 
+By doing so, synteny as shown image below should appear. 
+
 ## Synteny with ML-04:
 
 ![act_2](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/590f6b68-6902-4c0c-9995-ba25e46370b6)
 
-It seems that the main contigs are kept in order, but the order of contig is switched. This may be due to inversion mutation. 
+It seems that the contig are kept in order except some inverted (blue lines) ones, but the one region (1/4 of the whole contig) is moved or switched. This may be due to inversion mutation or duplication. From this ACT output, I can say that the synteny is fairly kept and both bacteria evolved similarly besides a section of gene region where there might have been duplication. 
+
+## Homology search - To think about:
+- How relevant is the output format that you choose?
+
+> The output format for blastn should not matter much. It still worked with just using .txt file as output format. Most of the time I noticed that the output format do not matter unless specified similar to bash files. But it has been very important if the specific file is in fasta format or similar. It is very hard to determine besides trial and error for me. 
+
+- How important is the number of threads when you blast against a database, or
+against a particular sequence?
+
+>  It is very important if the database is very huge as increasing the number of threads should help in making the process faster, otherwise it can take a very long while. 
 
 # 5. Reads preprocessing: trimming + quality check (before and after)
 
