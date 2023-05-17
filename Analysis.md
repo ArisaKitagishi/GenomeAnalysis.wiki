@@ -198,7 +198,7 @@ would you tackle that problem?
 - How comparable are the results obtained from two different structural annotation
 softwares?
 
-> A lot more significant functions (p-value > 0.05) were found using Prokka compared to EggNOGmapper. In general, Eggnogmapper (HMM and DIAMOND) found more annotations, but after filtering which were significant with top 
+> A lot more significant functions (p-value > 0.05) were found using Prokka compared to EggNOGmapper. Before filtering, Prokka found 2632 genetic elements, EggNOGmapper (HMM) found 1654 geentic elements, and EggNOGmapper (DIAMOND) found 2159 genetic elements. But after filtering which were significant with top most upregulated and downregulated, prokka had more profound annotations than EggNOGmapper (HMM and DIAMOND).
 
 # 4. Synteny comparison with a closely related genome
 
