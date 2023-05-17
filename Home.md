@@ -10,6 +10,14 @@ My goal is to replicate the paper by using the same data while adjusting paramet
 
 ***
 
+General thoughts and speculations: 
+
+I think I will be able to see at least some similarities between my results and the paper, and be able to identify genes that contribute to the adaptations made by the bacteria due to changes in lifestyles and environment. 
+
+Overall results:
+
+***
+
 ### **Type of Samples:**
 
 1. Continuous cultures (ferrous iron)
