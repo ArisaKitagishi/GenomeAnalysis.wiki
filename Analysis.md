@@ -141,7 +141,6 @@ To think about:
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/4d47ac4a-bc55-4c7b-85b0-8d78e87fbc1c)
 
-
 ### plotPCA
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/9f40afe6-29b2-4253-9702-7832ba92f4c4)
