@@ -280,9 +280,20 @@ problems during subsequent analyses?
 
 ## Mapping
 
-## counting RNA seq reads
+Aligning reads against a reference genome can help with finding the reads coverage and improve the assembly. In addition, it can help us perform differential expression to find reads that shows significant function or adaptations. 
+BWA will be used for mapping low-divergent sequences against a reference genome that do not have exon-intron structure which works for our bacteria genome. 
 
-## analyzing differential expression
+To do so, use the code 
+
+`bwa mem -t 5 $SNIC_TMP/canu_L_Ferri_combined.contigs.fasta $paired_1 $paired_2 | samtools sort -@ 4 -m 10G -O bam -o $SNIC_TMP/${file}_sorted_bwa.bam `
+
+## counting RNA seq reads
+Counting reads after mapping to a reference can hellp in identifying different genomic features. To do so, we will use HTSeq by runnning the code: 
+
+`htseq-count -f bam -r pos -s reverse -t CDS -i ID ${alignments}/*.bam $prokka_gff > "${file_path}/combined_output"`
+
+## Analyzing differential expression
+After mapping and counting reads, we can compare the gene expression between samples and map against each gene. This can be done by using DESeq2 which is deseq2.R in codes folder of GitHub repo. Below are some outputs from it. 
 
 ### plotMA
 
