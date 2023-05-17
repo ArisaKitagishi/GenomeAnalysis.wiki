@@ -13,7 +13,9 @@ where -p indicates the prefix for the output files, -d is for the directory of t
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/f0776f92-6c62-4bf6-a2b7-5cad6a4165c5)
 
-Canu also does reads quality control and reads preprocessing or trimming in the process.  
+Canu also does reads quality control and reads preprocessing or trimming in the process. 
+ 
+Canu manual link: https://canu.readthedocs.io/en/latest/quick-start.html
 
 To think about:
 - What information can you get from the plots and reports given by the assembler (if you get any)?
@@ -49,6 +51,10 @@ It is a good idea to assess the quality of our assembly as it will most likely n
 
 ## QUAST 
 
+QUAST evaluates genome assembly with or without a reference genome to compare with. It also accepts multiple assemblies if needed. Although unnecessary, it is better to provide reference if possible. 
+
+Link to the manual is: https://quast.sourceforge.net/docs/manual.html
+
 To run QUAST to evaluate the genome assembly, use the code: 
 
 `quast.py -o $SCRDIR -r $reference_path $dna_assembly`
@@ -60,25 +66,55 @@ where reference fasta file was provided to us via /proj/genomeanalysis2023/Genom
 The quast.py will output report.pdf which can be easily interpreted. 
 Couple plots obtained through such file are below: 
 
-1. 
+1. Cumulative length (aligned contigs) 
+
+> This plot shows how the cumulative length in kbp is similar throughout the contigs between the reference and ones from the Canu genome assembly we obtained. Since there are no big differences in the cumulative length, it is safe to say that the assembly is pretty good. 
+
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/b11e19eb-cb8c-4ef9-baf5-94f63f326b79)
+
+2. GC content
+
+> This plot shows that GC contents in both the reference and in our genome assembly is close to identical, which most likely indicates that the assembly is good as well. 
 
 ![image](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/425db5fe-35f4-4c07-991f-852e96cf1de1)
 
 ## MUMmerplot
+
+MUMmerplot uses mummer, nucmer, or promer outputs and create an alignment dot-plot comparing two aligned assemblies for their similarities. 
+In my case, I decided to use nucmer outputs. 
+In order to do so, use the codes:
+
+`nucmer --prefix=ref_qry $reference_path $dna_assembly`
+
+which creates nucmer outputs using reference and genome assembly. --prefix is your desired prefix for your output
+
+`mummerplot ref_qry.delta -p mummerplot_output_nofilter_nolayout -R $reference_path -Q $dna_assembly --png`
+
+where -p is the desired prefix for your output, -R takes the path to your reference file, -Q is your query genome assembly (fasta file) to generate a miltiplot based on its order and length information, and adding an option of --png allows the software to save a png file of the output for easier access and usage. 
+
+Manual link is: https://mummer.sourceforge.net/manual/#mummerplot
+
+Below is the output of MUMmerplot: 
+
+> X-axis contains two contigs from the reference and y-axis contains two contigs as well from the genome assembly. The contig 1 from the genome assembly aligns well and connects fully with the reference, but the order is not sorted which creates this "leap" in the plot despite having good similarities. Please note that contig 1 from paper and genome assembly report showed that it had much larger lengths compared to contig 2 as discussed in Canu section. (contig 1 is around 2.57 mbp and contig 2 was 41kbp from the paper while contig 1 has length of around 2.57mbp and contig 2 with length of around 2.6kbp from my genome assembly) The differences in lengths explain why there is a small section in the plot for contig 2 and barely seen for query in y-axis because the length was much smaller. 
+
 ![mummerplot_output](https://github.com/ArisaKitagishi/GenomeAnalysis/assets/36506640/a69a3cb9-005b-4b88-a4e8-f9d149f08202)
 
 To think about:
 - What do measures like N50, N90, etc. mean? How can they help you evaluate the
 quality of your assembly? Which measure is the best to summarize the quality of
 the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+
+> Measures such as N50 and N90 shows what contig length is needed such that using equal or longer contigs sum up to 50% or 90% (depending on the N number) of the bases in the genome assembly. But such measurements are not sufficient to assess the quality of the genome assembly. Combining other measures such as number of ORFs, completeness, etc. will significantly help evaluate the quality of an assembly. 
+
 - How does your assembly compare with the reference assembly? What can have
 caused the differences?
+
+> My assembly is very similar to the reference assembly supported by the outputs from the QUAST and MUMmerplot. There are some differences in cumulative lengths and the order of the contig's regions. The cumulative lengths can be explained possibly through the unassembled sequences in Canu. Most likely, the reference assembly included the unassembled sequences in their contig 2 which caused some shift in cumulative lengths. In regards to the order, it was mentioned that there is a way to sort the contigs and fix this "leap" in the plot, but this was beyond the scope of this project. 
+
 - Why do you think your assembly is better/worse than the public one?
-- When running metaQuast for a metagenome, it may happen that very few contigs
-map back to the reference genomes.
-- Is this expected?
-- Does that mean your assembly is bad? Why?
+
+> I think my assembly is worse because there is a need to sort the contigs in a way to fix the "leap" in the MUMmerplot output. 
 
 # 3. Structural and functional annotation
 
