@@ -3,6 +3,9 @@ The manual questions are labeled as "To think about: "
 ***
 
 # 1. Genome assembly of PacBio reads using Canu 
+
+
+
 To think about:
 - What information can you get from the plots and reports given by the assembler (if you get any)?
 - What intermediate steps generate informative output about the assembly?
@@ -185,7 +188,7 @@ To think about:
 - How is the quality of those variants?
 - What is the difference between the variant quality, the mapping quality and the
 fastq quality?
-- How are these variantes distributed along the genome?
+- How are these variants distributed along the genome?
 
 # Extra Analyses: 
 1. Assembly refinement and comparison with other software 
