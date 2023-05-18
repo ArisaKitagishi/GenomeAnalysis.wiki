@@ -20,6 +20,8 @@ Task_Software_bash_NumberAttempt.sh
 
 NumberAttempt indicates the i-th time specific software was used. The latest number of attempts were used as final script in this project. 
 
+The mapping folder has been moved to the /proj/genomeanalysis2023/nobackup/work/arki_bwa due to the large outputs from the bwa mem. 
+
 ***
 
 # For reference of past
